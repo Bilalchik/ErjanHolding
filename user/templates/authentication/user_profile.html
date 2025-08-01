@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="mt-5 py-5">
+  <div class="container">
+    {% if request.user.is_authenticated %}
+      <div class="row align-items-center">
+        <!-- Аватар -->
+        <div class="col-md-4 text-center mb-4">
+          {% if request.user.avatar %}
+            <img src="{{ request.user.avatar.url }}"
+                 alt="Аватар {{ request.user.username }}"
+                 class="img-fluid rounded-circle shadow"
+                 style="max-width: 200px;">
+          {% else %}
+            <!-- Положите в assets/img/default_avatar.png какой-нибудь placeholder -->
+            <img src="{% static 'assets/img/default_avatar.png' %}"
+                 alt="Аватар по умолчанию"
+                 class="img-fluid rounded-circle shadow"
+                 style="max-width: 200px;">
+          {% endif %}
+        </div>
+        <!-- Информация о пользователе -->
+        <div class="col-md-8">
+          <h2 class="text-primary mb-4">
+            <i class="bx bx-user-circle me-2"></i>
+            Профиль пользователя
+          </h2>
+          <ul class="list-unstyled fs-5">
+            <li class="mb-3">
+              <i class="bx bx-id-card me-2"></i>
+              <strong>Имя:</strong> {{ request.user.username }}
+            </li>
+            <li class="mb-3">
+              <i class="bx bx-envelope me-2"></i>
+              <strong>Email:</strong> {{ request.user.email }}
+            </li>
+            <li class="mb-3">
+              <i class="bx bx-shield me-2"></i>
+              <strong>Роль:</strong> {{ request.user.get_role_display }}
+            </li>
+            <li class="mb-3">
+              <i class="bx bx-wallet me-2"></i>
+              <strong>Баланс:</strong> {{ request.user.balance }} ₸
+            </li>
+            <li class="mb-3">
+              <i class="bx bx-calendar me-2"></i>
+              <strong>Зарегистрирован:</strong>
+              {{ request.user.created_date|date:"d.m.Y" }}
+            </li>
+            <li class="mb-3">
+              <form method="post" action=".">
+                {% csrf_token %}
+                <label><strong>Двухфакторная аунтификация: </strong></label>
+                <input type="checkbox" name="is_2fa_enabled" {% if user.is_2fa_enabled %}checked{% endif %}><br>
+                <button class="btn btn-primary rounded-pill px-4 py-2 me-2">Изменить</button>
+              </form>
+            </li>
+          </ul>
+          <a href="{% url 'user_logout' %}"
+             class="btn btn-outline-secondary rounded-pill px-4 py-2">
+            <i class="bx bx-log-out me-1"></i>Выйти
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning text-center" role="alert">
+        Пожалуйста, <a href="{% url 'user_login' %}">войдите</a>,
+        чтобы просмотреть профиль.
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
