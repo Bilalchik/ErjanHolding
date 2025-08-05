@@ -26,6 +26,7 @@
             <div class="worksingle-content col-lg-8 m-auto text-left justify-content-center">
                 <h2 class="worksingle-heading h3 pb-3 light-300 typo-space-line">{{ estate.title }}</h2><br>
                 <h2 class="worksingle-heading h3 pb-3 light-300 typo-space-line">{{ estate.category.title }}</h2>
+                <a class="banner-button btn rounded-pill btn-outline-primary btn-lg px-4" href="{% url 'basket_product_add' estate.id %}" role="button">Добавить в корзину</a>
                 <p class="worksingle-footer py-3 text-muted light-300">
                     Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
                     tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,

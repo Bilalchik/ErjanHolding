@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Image, City, District, Estate, Favorite, Feedback, FeedbackResponse
+from .models import Category, Image, City, District, Estate, Favorite, Feedback, FeedbackResponse, Basket
 
 
 class EstateAdmin(admin.ModelAdmin):
@@ -16,3 +16,4 @@ admin.site.register(Estate, EstateAdmin)
 admin.site.register(Favorite)
 admin.site.register(Feedback)
 admin.site.register(FeedbackResponse)
+admin.site.register(Basket)

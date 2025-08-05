@@ -1,8 +1,9 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404, redirect
 
-from .models import Category, Estate, Favorite, Feedback, FeedbackResponse
+from .models import Category, Estate, Favorite, Feedback, FeedbackResponse, Basket
 from .filters import EstateFilter
 
 import ssl
@@ -15,7 +16,12 @@ def index_view(request):
     parent_categories = Category.objects.filter(parent_category__isnull=True)
     estates = Estate.objects.filter(is_active=True)[:8]
     liked_estates = []  # -> [1, 2, 3, 4, 5]
-    # Estate.objects.get(id=1111)
+
+    basket = Basket.objects.all()
+
+    for i in basket:
+        print(i.user)
+        print(i.products.all())
 
     if request.user.is_authenticated:
         liked_estates = Favorite.objects.filter(user=request.user).values_list('estate_id', flat=True)
@@ -129,5 +135,32 @@ def estate_list_view(request):
         context={
             'estates': estates,
             'page_obj': page_obj
+        }
+    )
+
+
+@login_required(login_url='user_login')
+def add_product_basket_view(request, estate_pk):
+    estate = get_object_or_404(Estate, id=estate_pk)
+    basket, created = Basket.objects.get_or_create(user=request.user, is_paid=False, defaults={"total_payment": estate.price})
+    basket.products.add(estate)
+
+    if not created:
+        basket.total_payment += estate.price
+        basket.save()
+
+    messages.success(request, 'Товар добавлен в корзину')
+
+    return redirect('detail', estate.id)
+
+
+def basket_product_list_view(request):
+    basket = Basket.objects.filter(user=request.user, is_paid=False).first()
+
+    return render(
+        request=request,
+        template_name='main/basket_product_list.html',
+        context={
+            "basket": basket
         }
     )

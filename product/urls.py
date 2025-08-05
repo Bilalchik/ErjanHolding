@@ -13,5 +13,9 @@ urlpatterns = [
 
     # Feedbacks
     path('feedback/<int:estate_pk>/create/', views.user_estate_feedback_view, name='feedback_create'),
-    path('feedback/response/<int:feedback_id>/create/', views.user_feedback_response_view, name='feedback_response')
+    path('feedback/response/<int:feedback_id>/create/', views.user_feedback_response_view, name='feedback_response'),
+
+    # Basket
+    path('basket/product-<int:estate_pk>/add/', views.add_product_basket_view, name='basket_product_add'),
+    path('basket/products/', views.basket_product_list_view, name='basket_product_list')
 ]

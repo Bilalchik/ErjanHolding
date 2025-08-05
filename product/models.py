@@ -82,3 +82,14 @@ class FeedbackResponse(models.Model):
     feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE, related_name='feedback_responses')
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class Basket(models.Model):
+    user = models.ForeignKey(MyUser, on_delete=models.CASCADE)
+    products = models.ManyToManyField(Estate)
+    total_payment = models.DecimalField(decimal_places=2, max_digits=12)
+    is_paid = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.user}'
